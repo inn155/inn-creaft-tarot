@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Inn Creaft - Energy Reading</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="app-container">
+        <header class="mystic-header">
+            <h2 class="brand-title">INN CREAFT</h2>
+            <p class="subtitle">✧ Today's Energy ✧</p>
+        </header>
+
+        <div class="card-floater">
+            
+            <div class="card-3d" id="tarotCard">
+                
+                <div class="card-face card-back">
+                    <div class="mystic-border">
+                        <div class="mystic-symbol">✦</div>
+                    </div>
+                </div>
+                
+                <div class="card-face card-front">
+                    <img id="cardImage" src="image/0.jpg" alt="Tarot Art" class="bg-image">
+                    
+                    <div class="dark-overlay"></div>
+                    
+                    <div class="text-content">
+                        <span class="rarity-tag" id="rarityTag">VIBE</span>
+                        
+                        <h1 id="cardTitle">Loading...</h1>
+                        <div class="divider"></div>
+                        
+                        <p id="quote">"..."</p>
+                        
+                        <div class="quest-box">
+                            <span class="quest-label">REALITY CHECK</span>
+                            <p id="quest">...</p>
+                        </div>
+                        
+                        <a id="musicLink" href="#" target="_blank" class="action-btn">
+                            <span class="icon">♫</span> Play Vibe Song
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+    <script src="script.js"></script>
+    </body>
+</html>

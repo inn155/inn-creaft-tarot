@@ -1,0 +1,285 @@
+/* =========================================
+   1. RESET & BASE SETUP
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* Hilangkan highlight biru saat di-tap di HP */
+}
+
+body {
+    background-color: #07070a; /* Hitam pekat dengan sedikit tint biru tua */
+    color: #ffffff;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden; /* Mengunci layar agar tidak bisa di-scroll */
+    height: 100vh;
+    width: 100vw;
+}
+
+.app-container {
+    perspective: 1200px; /* Kedalaman 3D untuk efek putar yang realistis */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   2. KOREOGRAFI ANIMASI (ISOLASI)
+   ========================================= */
+/* Floater: Mengatur posisi dan animasi melayang independen */
+.card-floater {
+    width: 85vw;
+    max-width: 360px; /* Batas maksimal lebar untuk tablet/PC */
+    height: 75vh;
+    max-height: 580px; /* Batas maksimal tinggi */
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* Card 3D: Mengatur struktur putaran */
+.card-3d {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+}
+
+/* Sisi Kartu: Konfigurasi dasar depan & belakang */
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+}
+
+/* =========================================
+   3. DESAIN VISUAL: SISI BELAKANG (PUNGGUNG)
+   ========================================= */
+.card-back {
+    /* Ganti URL dengan gambar punggung kartu yang kamu miliki */
+    background: linear-gradient(rgba(10, 10, 15, 0.537), rgba(10, 10, 15, 0.613)), url('image/0.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #C5A000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mystic-border {
+    width: 88%;
+    height: 92%;
+    border: 1px solid rgba(197, 160, 0, 0.4);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mystic-symbol {
+    color: #C5A000;
+    font-size: 3rem;
+    animation: pulseGlow 2.5s infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.6; text-shadow: 0 0 10px rgba(197, 160, 0, 0.2); }
+    50% { opacity: 1; text-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+}
+
+/* =========================================
+   4. DESAIN VISUAL: SISI DEPAN (GAMBAR & KONTEN)
+   ========================================= */
+.card-front {
+    transform: rotateY(180deg); /* Posisi default membelakangi layar */
+    background-color: #000;
+    border: 1px solid #333;
+}
+
+.bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 1.5s ease, transform 1.5s ease;
+}
+
+/* Overlay Gelap: Menutup gambar agar teks terbaca */
+.dark-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.85) 100%);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0; /* Transparan pada awalnya */
+    transition: opacity 1.5s ease;
+    pointer-events: none;
+}
+
+/* Wadah Teks */
+.text-content {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Teks bertumpuk di area bawah */
+    align-items: center;
+    text-align: center;
+    opacity: 0; /* Transparan pada awalnya */
+    transform: translateY(20px); /* Turun sedikit untuk efek animasi naik */
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    pointer-events: none; /* Cegah interaksi sebelum muncul */
+}
+
+/* Elemen Tipografi di dalam Wadah Teks */
+.rarity-tag {
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: #FFD700;
+    border: 1px solid #FFD700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    color: #FFD700;
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+.divider {
+    width: 40px;
+    height: 2px;
+    background-color: #FFD700;
+    margin: 15px 0;
+}
+
+#quote {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: #e2e2e2;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+}
+
+.quest-box {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 3px solid #FFD700;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.quest-label {
+    display: block;
+    font-size: 0.7rem;
+    color: #FFD700;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+#quest {
+    font-size: 0.95rem;
+    color: #fff;
+    line-height: 1.4;
+}
+
+.action-btn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background-color: #1DB954; /* Hijau Spotify */
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 5px 15px rgba(29, 185, 84, 0.3);
+}
+
+/* =========================================
+   5. STATE KELAS (DIPICU OLEH JAVASCRIPT NANTI)
+   ========================================= */
+
+/* State 1: Kartu berputar 180 derajat */
+.card-3d.flipped {
+    transform: rotateY(180deg);
+}
+
+/* State 2: Transisi redup gambar dan munculnya teks */
+.card-3d.revealed .bg-image {
+    transform: scale(1.08); /* Zoom lambat pada gambar latar */
+    filter: grayscale(40%) brightness(0.8); /* Meredupkan gambar */
+}
+
+.card-3d.revealed .dark-overlay {
+    opacity: 1;
+}
+
+.card-3d.revealed .text-content {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto; /* Mengaktifkan kembali tombol klik */
+}
+
+/* =========================================
+   6. HEADER MAGIS (BRANDING)
+   ========================================= */
+.mystic-header {
+    position: absolute;
+    top: 5%; /* Jarak dari atas layar */
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none; /* Agar tidak menghalangi klik pada area kartu */
+    animation: fadeFloat 4s ease-in-out infinite alternate;
+}
+
+.brand-title {
+    font-family: 'Cinzel', serif;
+    color: #C5A000;
+    font-size: 1.1rem;
+    letter-spacing: 8px; /* Spasi huruf dilebarkan agar elegan */
+    margin-left: 8px; /* Mengimbangi letter-spacing agar tetap di tengah */
+    text-shadow: 0 0 20px rgba(197, 160, 0, 0.5);
+    opacity: 0.9;
+}
+
+.subtitle {
+    font-family: 'Quicksand', sans-serif;
+    color: #ffffff;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    margin-top: 6px;
+    opacity: 0.5;
+    text-transform: uppercase;
+}
+
+/* Animasi agar header ikut "bernapas" secara halus */
+@keyframes fadeFloat {
+    0% { opacity: 0.7; transform: translateY(0); }
+    100% { opacity: 1; transform: translateY(-3px); }
+}
